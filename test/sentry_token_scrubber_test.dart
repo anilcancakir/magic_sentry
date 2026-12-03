@@ -744,6 +744,87 @@ void main() {
     );
   });
 
+  group('exact code query keys', () {
+    const String url =
+        'https://app.test/cb?code=abc&x=1&user_code=BCDF-GHJK'
+        '&device_code=dev9&CODE=up8#device_code=frag7';
+    const String readable =
+        'zipcode=34000&country_code=TR&error_code=E1&status_code=500';
+
+    void expectMasked(String? text) {
+      for (final String leaked in [
+        'abc',
+        'BCDF-GHJK',
+        'dev9',
+        'up8',
+        'frag7',
+      ]) {
+        expect(text, isNot(contains(leaked)));
+      }
+      expect(text, contains('code=[Filtered]'));
+      expect(text, contains('x=1'));
+    }
+
+    void expectReadable(String? text) {
+      expect(text, contains('zipcode=34000'));
+      expect(text, contains('country_code=TR'));
+      expect(text, contains('error_code=E1'));
+      expect(text, contains('status_code=500'));
+    }
+
+    test('masks the values on a breadcrumb url and keeps other codes', () {
+      final Breadcrumb crumb = Breadcrumb(
+        type: 'http',
+        data: {'url': '$url&$readable'},
+      );
+
+      final String scrubbed = SentryTokenScrubber.beforeBreadcrumb(
+        crumb,
+        hint,
+      )!.data!['url'];
+
+      expectMasked(scrubbed);
+      expectReadable(scrubbed);
+    });
+
+    test('masks the values on an event request url and keeps other codes', () {
+      final SentryEvent event = SentryEvent(
+        request: SentryRequest(
+          url: '$url&$readable',
+          queryString: 'code=abc&$readable',
+          fragment: 'device_code=frag7&$readable',
+        ),
+      );
+
+      final SentryRequest request = SentryTokenScrubber.beforeSend(
+        event,
+        hint,
+      ).request!;
+
+      expectMasked(request.url);
+      expectReadable(request.url);
+      expect(request.queryString, startsWith('code=[Filtered]&'));
+      expectReadable(request.queryString);
+      expect(request.fragment, startsWith('device_code=[Filtered]&'));
+      expectReadable(request.fragment);
+    });
+
+    test('masks the values in a log message and keeps other codes', () {
+      final SentryLog log = SentryLog(
+        timestamp: DateTime.now(),
+        traceId: SentryId.newId(),
+        level: SentryLogLevel.info,
+        body: 'opened $url&$readable',
+        attributes: <String, SentryAttribute>{},
+      );
+
+      SentryTokenScrubber.beforeSendLog(log);
+
+      expectMasked(log.body);
+      expectReadable(log.body);
+    });
+  });
+
   group('beforeSendSpan', () {
     SentrySpanV2 spanWith(
       String name,

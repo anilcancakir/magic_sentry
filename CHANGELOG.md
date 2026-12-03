@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- **An OAuth authorization code or a device-flow sign-in code in a URL no longer reaches Sentry.** The query rule of `SentryTokenScrubber` now also masks the value of a pair whose key is exactly `code`, `user_code` or `device_code` (any case), in the query and in a `#` fragment, through every hook. The match is on the whole key, so `zipcode`, `country_code` and `error_code` stay readable. (`lib/src/sentry_token_scrubber.dart`, `README.md`, `llms.txt`, `doc/guides/token-scrubbing.md`, `skills/magic-sentry/SKILL.md`)
+
 ### Changed
 
 - **The README shows the plugin's own logo instead of the Magic logo.** `.github/logo.png`, a 512 pixel PNG of the mark the docs site serves, replaces `.github/magic-logo.svg`. (`README.md`, `.github/`)
