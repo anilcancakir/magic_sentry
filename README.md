@@ -147,7 +147,7 @@ A route such as `/invitations/:token/accept` puts a credential in the path, and 
 
 With three rules:
 
-- **Query values** whose key contains `token`, `password`, `secret`, `signature`, `credential` or `api_key` become `[Filtered]`, a fragment that opens with such a pair (`#access_token=...`) included.
+- **Query values** whose key contains `token`, `password`, `secret`, `signature`, `credential` or `api_key`, and the exact keys `code`, `user_code` and `device_code`, become `[Filtered]` (`zipcode` and `error_code` stay readable), a fragment that opens with such a pair (`#access_token=...`) included.
 - **Route-bound segments:** a path segment where a registered Magic route has a `token` param becomes `[Filtered]`, groups included.
 - **Opaque API segments:** on an `http` breadcrumb or span URL, a path segment of 32 or more token characters (a UUID excepted) becomes `{token}`.
 

@@ -20,8 +20,9 @@ typedef _TokenRoute = ({RegExp shape, List<int> tokenSegments});
 /// THREE RULES, applied in this order:
 ///
 /// 1. QUERY VALUES. A `?key=value` pair whose key contains `token`,
-///    `password`, `secret`, `signature`, `credential` or `api_key` (any case)
-///    keeps its key and loses its value.
+///    `password`, `secret`, `signature`, `credential` or `api_key`, or whose
+///    key is exactly `code`, `user_code` or `device_code` (any case), keeps its
+///    key and loses its value. `zipcode` or `error_code` is no match.
 /// 2. ROUTE-BOUND SEGMENTS. A path segment sitting where a registered magic
 ///    route has a param whose name contains `token` is masked. The routes are
 ///    read from `MagicRouter.instance.allRoutes` at scrub time, so a route
@@ -56,9 +57,15 @@ abstract final class SentryTokenScrubber {
   /// `#access_token=...` shape. The value stops at `&`, `#` or whitespace so a
   /// url embedded in a breadcrumb message loses only the value, not the text
   /// after it.
+  ///
+  /// `code`, `user_code` and `device_code` (RFC 6749, RFC 8628) match as the
+  /// WHOLE key: the alternative sits between the opening `[?&#]` and the `=`,
+  /// so `zipcode` and `error_code` stay readable.
   static final RegExp _sensitiveQueryPair = RegExp(
-    r'([?&#])([^=&#\s]*(?:token|password|secret|signature|credential|api_key)'
-    r'[^=&#\s]*)=([^&#\s]*)',
+    r'([?&#])('
+    r'[^=&#\s]*(?:token|password|secret|signature|credential|api_key)[^=&#\s]*'
+    r'|(?:user_|device_)?code'
+    r')=([^&#\s]*)',
     caseSensitive: false,
   );
 

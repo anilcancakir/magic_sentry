@@ -37,7 +37,7 @@ Applied in this order:
 
 | Rule | What becomes `[Filtered]` or `{token}` |
 |:-----|:---------------------------------------|
-| Query values | The value of a `key=value` pair whose key contains `token`, `password`, `secret`, `signature`, `credential` or `api_key`, in any case, in the query or in a fragment that opens with a pair (`#access_token=...`). The key and every other pair stay |
+| Query values | The value of a `key=value` pair whose key contains `token`, `password`, `secret`, `signature`, `credential` or `api_key`, or whose key is exactly `code`, `user_code` or `device_code` (an OAuth or device-flow code; `zipcode` and `error_code` stay readable), in any case, in the query or in a fragment that opens with a pair (`#access_token=...`). The key and every other pair stay |
 | Route-bound segments | A path segment sitting where a registered Magic route has a param whose name contains `token`. Routes come from `MagicRouter.instance.allRoutes`, so routes inside `MagicRoute.group(layout: ...)` count |
 | Opaque API segments | On an `http` breadcrumb or span URL, any path segment of 32 or more `[A-Za-z0-9_-]` characters becomes `{token}`. A UUID is exempt because it is an id, not a credential |
 

@@ -45,7 +45,7 @@ The installer publishes `lib/config/sentry.dart` (reads `SENTRY_DSN`, `SENTRY_EN
 - `SentryServiceProvider<T extends Model>(app, {userId, userEmail, userExtras})`: `register()` binds nothing; `boot()` returns at once unless `Sentry.isEnabled`, then wires the network interceptor, `SentryUserContext`, the `ReportsBreadcrumb` listener and `SentryNavigatorObserver`.
 - `SentryNetworkInterceptor`: status `0` and `>= 500` become an event (fingerprint `['http', method, endpoint, status]`), anything else a breadcrumb; one event per distinct failure per session, then `(repeat)` breadcrumbs. `dispositionFor`, `normalizeEndpoint`, `reportedFailures`.
 - `SentryUserContext<T>({id, email, extras})`: `install()` follows `Auth.stateNotifier`, `apply()` sets the scope user (null on sign-out), `userFor(user)`.
-- `SentryTokenScrubber`: `install(options)`, `beforeSend`, `beforeSendTransaction`, `beforeSendSpan`, `beforeBreadcrumb`, `beforeSendLog`, `scrubApiUrl(url)`. Masks query values whose key names a secret, route-bound token segments and opaque 32+ character API segments; only masks, fails closed.
+- `SentryTokenScrubber`: `install(options)`, `beforeSend`, `beforeSendTransaction`, `beforeSendSpan`, `beforeBreadcrumb`, `beforeSendLog`, `scrubApiUrl(url)`. Masks query values whose key names a secret or is exactly `code`, `user_code` or `device_code`, route-bound token segments and opaque 32+ character API segments; only masks, fails closed.
 - `EventBreadcrumbs.breadcrumbFor(event)`: the breadcrumb for an event implementing `ReportsBreadcrumb`, or null.
 
 ## Platforms
