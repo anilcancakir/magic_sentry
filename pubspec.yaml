@@ -24,7 +24,7 @@ dependencies:
   # land at 0.0.22. The token scrubber reads
   # MagicRouter.allRoutes, which first ships in 0.0.29. The floor is 1.0.0,
   # the first stable release, which moved the optional layers out of core into plugins.
-  magic: ^1.0.0
+  magic: ">=1.0.0 <3.0.0"
   dowel: ^1.0.0
   sentry_flutter: ^10.4.0
   sentry_dio: ^10.4.0
