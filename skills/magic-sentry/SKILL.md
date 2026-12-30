@@ -18,7 +18,7 @@ flutter pub add magic_sentry
 dart run magic:dowel plugin:install magic_sentry
 ```
 
-Requires Dart >=3.13, Flutter >=3.47 and `magic` ^1.0.0, with `sentry_flutter` and `sentry_dio` ^10.4.0 pulled in (Android `minSdk` 24, iOS 15, macOS 12). The installer publishes `lib/config/sentry.dart` and registers the provider in `lib/config/app.dart`; it cannot rewrite `main()`. Import only the barrel: `package:magic_sentry/magic_sentry.dart`. `package:magic_sentry/cli.dart` (`MagicSentryDowelProvider`, no commands) is for dowel's `plugin:install`, never for app code.
+Requires Dart >=3.13, Flutter >=3.47 and `magic` >=1.0.0 <3.0.0, with `sentry_flutter` and `sentry_dio` ^10.4.0 pulled in (Android `minSdk` 24, iOS 15, macOS 12). The installer publishes `lib/config/sentry.dart` and registers the provider in `lib/config/app.dart`; it cannot rewrite `main()`. Import only the barrel: `package:magic_sentry/magic_sentry.dart`. `package:magic_sentry/cli.dart` (`MagicSentryDowelProvider`, no commands) is for dowel's `plugin:install`, never for app code.
 
 ## Boot rules
 
