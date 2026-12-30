@@ -55,7 +55,7 @@ All must pass:
 3. `flutter test`
 4. `python3 tool/check-docs.py`
 5. `flutter pub publish --dry-run`: zero warnings
-6. `dart pub global activate pana 0.23.13` then `dart pub global run pana --no-warning --exit-code-threshold 0 .`: exits 0 (160/160)
+6. `dart pub global activate pana 0.23.20` then `dart pub global run pana --no-warning --exit-code-threshold 10 .`: exits 0 (150/160, the missing 10 are WebAssembly: `sentry_flutter` does not support it)
 
 ### Phase 5: Release PR
 
@@ -87,7 +87,7 @@ If publish fails, report the error. The tag already exists; fix forward as `CLAU
 ## Release {version} Complete
 
 **PR:** {url} · **Tag:** {version} on {merge-oid}
-**Local:** Tests ({count} passed) · Analyzer (0 issues) · Format clean · Docs check · Dry-run (0 warnings) · pana 160/160
+**Local:** Tests ({count} passed) · Analyzer (0 issues) · Format clean · Docs check · Dry-run (0 warnings) · pana 150/160
 **pub.dev:** Published (run #{publish_run_id}): https://pub.dev/packages/magic_sentry
 **GitHub Release:** {url}
 ```
